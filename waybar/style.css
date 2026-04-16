@@ -1,0 +1,113 @@
+/* =========================================================
+   Waybar Theme: GitHub Dark (VS Code Menu Bar Style)
+   ========================================================= */
+
+@define-color bg #0d1117;
+@define-color bg_hover #161b22;
+@define-color fg #c8d1d9;
+@define-color fg_muted #8b949e;
+@define-color main_border #30363d;
+@define-color accent #58a6ff;
+@define-color urgent #ff7b72;
+
+* {
+    /* Uses the exact font stack from your Typora CSS */
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif, "Symbols Nerd Font", "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    font-weight: 500;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: @bg;
+    color: @fg;
+    border-bottom: 1px solid @main_border;
+}
+
+/* --- Workspaces (Left) --- */
+#workspaces button {
+    padding: 0 12px;
+    color: @fg_muted;
+    background: transparent;
+    /* VS Code style active bottom border indicator */
+    border-bottom: 2px solid transparent; 
+    transition: all 0.2s ease-in-out;
+}
+
+#workspaces button:hover {
+    background-color: @bg_hover;
+    color: @fg;
+}
+
+#workspaces button.focused {
+    color: @fg;
+    background-color: @bg_hover;
+    border-bottom: 2px solid @accent;
+}
+
+#workspaces button.urgent {
+    color: @urgent;
+    border-bottom: 2px solid @urgent;
+}
+
+/* --- Menu Items (Center & Right) --- */
+#clock,
+#network,
+#bluetooth,
+#pulseaudio,
+#tray {
+    color: @fg_muted;
+    padding: 0 12px;
+    margin: 0;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Hover effects mimicking VS Code top menu items */
+#clock:hover,
+#network:hover,
+#bluetooth:hover,
+#pulseaudio:hover {
+    background-color: @bg_hover;
+    color: @fg;
+}
+
+/* Highlight text when audio or network is completely off/muted */
+#network.disconnected,
+#pulseaudio.muted {
+    color: @urgent;
+}
+
+#bluetooth.connected {
+    color: @accent;
+}
+
+/* Tray specifics */
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: @urgent;
+}
+
+/* Do not Disturbe */
+/* --- Custom Mako DND Module --- */
+#custom-mako-dnd {
+    color: @fg_muted;
+    padding: 0 12px;
+    margin: 0;
+    transition: all 0.2s ease-in-out;
+}
+
+#custom-mako-dnd:hover {
+    background-color: @bg_hover;
+    color: @fg;
+}
+
+/* This targets the "class": "dnd" from our JSON script */
+#custom-mako-dnd.dnd {
+    color: @urgent;
+}

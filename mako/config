@@ -1,0 +1,35 @@
+# Global settings
+max-history=100
+sort=-time
+
+# GitHub Dark Theme for Mako
+font=sans-serif 10
+background-color=#0d1117
+text-color=#c9d1d9
+border-color=#30363d
+border-size=1
+border-radius=6
+padding=12,20
+
+# Progress bar (if apps use it)
+progress-color=source #238636
+
+# Urgency Levels
+[urgency=low]
+border-color=#30363d
+default-timeout=2000
+
+[urgency=normal]
+border-color=#30363d
+default-timeout=5000
+
+[urgency=high]
+background-color=#0d1117
+text-color=#ff7b72
+border-color=#f85149
+default-timeout=0
+
+group-by=app-name
+
+[mode=do-not-disturb]
+invisible=1

@@ -1,0 +1,36 @@
+# WOFI CONFIG - MINIMALIST GITHUB DARK
+
+# --- Core Settings ---
+show=drun
+prompt=Search...
+normal_window=false
+layer=overlay
+# Change this to your preferred terminal (kitty, alacritty, wezterm, etc.)
+term=kitty 
+
+# --- Geometry & Layout ---
+width=450
+height=350
+location=center
+orientation=vertical
+halign=fill
+
+# --- UI Toggles ---
+# Hide the scrollbar for a cleaner, minimalist look
+hide_scroll=true
+# Allow application icons next to names
+allow_images=true
+image_size=24
+
+# --- Search & Behavior ---
+# 'contains' allows matching substrings (e.g., typing "cord" finds "Discord")
+matching=contains
+# Case insensitive search
+insensitive=true
+# Don't show parsed search commands
+exec_search=false
+
+# --- Keybindings (Practical Navigation) ---
+# Allows using standard arrow keys OR Vim-like Ctrl+J / Ctrl+K to navigate
+key_down=Down,Control_L-j
+key_up=Up,Control_L-k
